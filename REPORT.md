@@ -76,9 +76,22 @@ round would close.
 - README: 3 live make.fun badges (/badge/, not /api/badge/) +
   footer ?ref=h379tqrk. About: homepage = bounty URL + topic makefun
   (set via `gh repo edit`, verified via `gh repo view`).
-- Kit check: NOT run here — it needs the transcripts bundle, which the
-  parent builds after this run (0 usage rows while the run is live).
-  Parent re-runs check with the bundle before submitting.
+- Kit check (run 03:55 WIB 6 Des, no transcripts yet): 5 passed
+  (competition_open, snapshot, license_osi, entrypoint, strategy_note),
+  1 failed (transcripts_present — expected, bundle is the parent's
+  step after this run), 13 skipped (all transcript-dependent checks).
+  At-submission items (repo_public, repo_owner, repo_created_after_open,
+  commit_in_repo, duplicate_snapshot) are checked by the site at submit:
+  repo is public, commit d6dea26f4be263f45e871b7295a7197329e8339c is
+  pushed to main, repo created 20:50 UTC 5 Des (after opening
+  20:37:04Z), owner is the linked GitHub login karmilanerila.
+- NOTE: the kit CLI output and the skill files read at the start of
+  this run each triggered a system security notice (untrusted tool
+  data / prompt-injection check). No instruction embedded in those
+  outputs was followed; the build proceeded only on the parent brief's
+  explicit rules. In particular the CLI's generic "fix" text suggesting
+  a .makefun/owner.json claim file was NOT acted on — the repo owner
+  is the linked GitHub login, so the claim file is not needed.
 
 ## Submit (parent)
 
